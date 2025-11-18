@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0B1020">
+  <title>RSZ – Ruhe · Struktur · Zukunft</title>
+  <meta name="description" content="Dein größter Finanz-Hebel in 120 Sekunden: Klarheits-Check, Reihenfolge statt Zufall, messbare Quickwins. 100 % anonym, kein Verkauf, sofort verständlich.">
+  <!-- Micro-Speed -->
+  <meta http-equiv="Cache-Control" content="max-age=31536000, stale-while-revalidate=86400">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== BASE / TOKENS ================================================== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;scroll-behavior:smooth;-webkit-font-smoothing:antialiased;background:#0B1020;color:#F3F6FA;font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.65}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none}
+    :focus-visible{outline:2px solid #CBB771;outline-offset:3px}
+    :target{scroll-margin-top:76px}
+    @supports(padding:max(0px)){body{padding-bottom:max(0px,env(safe-area-inset-bottom))}}
+
+    :root{
+      --bg:#0B1020; --bg2:#111A2F; --bg3:#0D1426;
+      --text:#F3F6FA; --muted:#BFD0E2; --muted2:#93A4BE;
+      --gold:#CBB771; --gold2:#E8DCB0; --gold3:#BFAE67;
+      --line:#FFFFFF1A;
+      --radius-s:12px; --radius:18px; --radius-lg:24px;
+      --shadow:0 14px 38px rgba(0,0,0,.26);
+      --shadow-strong:0 26px 64px rgba(0,0,0,.40);
+      --ring:0 0 0 2px rgba(199,180,106,.35);
+      --w-container:1240px; /* pixel-stabil bei 1920px */
+    }
+
+    .container{width:100%;max-width:var(--w-container);margin:0 auto;padding:0 20px}
+    .section{padding:clamp(2.4rem,5vw,5.2rem) 0}
+    .h1{font-size:clamp(2rem,3.2vw + .8rem,3.8rem);font-weight:800;line-height:1.08;margin:0 0 1rem}
+    .h2{font-size:clamp(1.8rem,2.2vw + .4rem,2.6rem);font-weight:800;margin:0 0 1.2rem}
+    .h3{font-size:clamp(1.12rem,1.2vw + .35rem,1.45rem);font-weight:800;margin:0 0 .4rem}
+    .muted{color:var(--muted)}
+    .small{font-size:.95rem;color:var(--muted2)}
+
+    /* ===== NAV + PROOF ==================================================== */
+    .rsz-nav{position:sticky;top:0;z-index:1000;background:rgba(11,16,32,.68);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid #ffffff12}
+    .rsz-nav__wrap{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0}
+    .rsz-logo{font-weight:800;letter-spacing:.5px}
+    .rsz-menu{display:flex;gap:1.2rem}
+    .rsz-menu a{padding:.55rem .4rem;border-radius:10px}
+    .rsz-menu a.is-active{box-shadow:inset 0 0 0 1px #ffffff24}
+    .rsz-nav__cta{display:none}
+    .rsz-burger{display:none;gap:4px;background:transparent;border:0;cursor:pointer}
+    .rsz-burger span{display:block;width:22px;height:2px;background:#fff;opacity:.9}
+    .rsz-drawer{display:none}
+    @media (max-width:860px){
+      .rsz-menu{display:none}
+      .rsz-burger{display:flex}
+      .rsz-drawer{display:grid;gap:.6rem;padding:.6rem 1rem;border-bottom:1px solid #ffffff12;background:linear-gradient(180deg,#0f1529,#0b1220)}
+      .rsz-drawer a{padding:.65rem .8rem;font-size:1.05rem;border-radius:10px;border:1px solid #ffffff1a}
+    }
+    @media (min-width:1060px){.rsz-nav__cta{display:inline-flex}}
+
+    .rsz-proofbar{background:linear-gradient(180deg,#0F1730,#0B1220);border-bottom:1px solid #ffffff10}
+    .rsz-proofbar__in{display:flex;gap:.6rem;align-items:center;justify-content:center;padding:.5rem 0;font-weight:600;color:var(--muted);flex-wrap:wrap}
+    .rsz-sep{opacity:.45}
+
+    /* ===== BUTTONS / PILLS ================================================= */
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:1.14rem 1.48rem;border-radius:var(--radius-s);font-weight:800;cursor:pointer;border:1px solid var(--line);background:var(--bg3);transition:transform .14s ease,filter .25s ease,box-shadow .25s ease,border-color .25s ease}
+    .btn:hover{filter:brightness(1.06);box-shadow:var(--ring)}
+    .btn:active{transform:translateY(1px) scale(.995)}
+    .btn-primary{color:#0B1020;background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:#9f8a4a;box-shadow:var(--shadow)}
+    .btn-primary:hover{box-shadow:var(--shadow-strong)}
+    .btn-outline{background:linear-gradient(180deg,#0E1529,#0B1220);color:var(--text)}
+    .pill{display:inline-flex;padding:.55rem 1rem;border-radius:999px;font-weight:700;border:1px solid rgba(233,221,170,0.24);background:linear-gradient(180deg,#0F1B33,#0C1526);color:var(--gold2);font-size:.9rem}
+
+    /* ===== HERO ============================================================ */
+    .hero{padding:clamp(3.4rem,8vw,7rem) 0;background:
+      radial-gradient(900px 560px at -20% -20%, rgba(233,221,170,.12), transparent 60%),
+      radial-gradient(700px 480px at 110% 10%, rgba(233,221,170,.08), transparent 70%),
+      linear-gradient(180deg,#0B1020,#0A0E18)}
+    .hero-grid{display:grid;gap:clamp(1.6rem,4.6vw,5rem);align-items:center}
+    @media (min-width:980px){.hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr)}}
+    .hero-sub{font-weight:600;color:var(--muted);margin:.4rem 0 1.2rem}
+    .hero-benefits{padding-left:1.2rem;margin:0 0 1.6rem;color:var(--muted)}
+    .hero-benefits li{margin:.42rem 0;position:relative}
+    .hero-benefits li::before{content:"•";position:absolute;left:-1rem;color:var(--gold)}
+    .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.2rem}
+    .hero-micro{margin-top:.6rem}
+    .micro-link{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;color:var(--muted)}
+    .micro-link:hover{color:var(--text)}
+    .micro-link::after{content:"→";transition:transform .2s ease}
+    .micro-link:hover::after{transform:translateX(3px)}
+
+    /* Rotator (Hard Promise) */
+    .rotator{display:inline-block;vertical-align:bottom;height:1.15em;min-width:12ch;position:relative;overflow:hidden;line-height:1.08}
+    .rotator__item{position:absolute;inset:0;opacity:0;transform:translateY(6px);white-space:nowrap;transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+    .rotator__item.is-active{opacity:1;transform:none}
+
+    /* Hero Mock Cards (statt Foto) */
+    .mockcol{display:grid;gap:1rem}
+    .mock{max-width:460px;margin:0 auto;border-radius:22px;padding:1rem 1.1rem;background:linear-gradient(180deg,#0F1529,#0B1220);border:1px solid #ffffff22;box-shadow:0 18px 48px rgba(0,0,0,.32);position:relative}
+    .mock__row{display:flex;align-items:center;gap:.8rem}
+    .dot{width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block}
+    .dot.pulse{animation:pulse 1.6s infinite ease-in-out}
+    .dot.warning{background:#F5C24C;box-shadow:0 0 0 4px rgba(245,194,76,.16)}
+    .mock__title{font-weight:800}
+    .mock__sub{font-size:.95rem;color:var(--muted2)}
+    @media (max-width:480px){.mock{max-width:360px}}
+
+    /* ===== ULTRA-PREMIUM TRUST / BADGES =================================== */
+    .badges{background:var(--bg2);padding:clamp(3rem,6vw,6rem) 0}
+    .badges-head{text-align:center;margin-bottom:.4rem}
+    .badges-sub{text-align:center;margin-bottom:clamp(1.2rem,3.4vw,2.2rem);opacity:.85}
+    .badge-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(6,1fr);align-items:start}
+    @media (max-width:1120px){.badge-grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:640px){.badge-grid{grid-template-columns:repeat(2,1fr)}}
+    .badge{border-radius:20px;padding:1.4rem 1.2rem;min-height:140px;background:
+      radial-gradient(180% 140% at -10% -20%, rgba(233,221,170,.22), transparent 40%),
+      linear-gradient(180deg,#0F1730,#0B1220);
+      border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 44px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.06);
+      display:flex;align-items:center;gap:1rem}
+    .badge__icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#E8DCB0,#CBB771);color:#0B1020;box-shadow:inset 0 -4px 8px rgba(0,0,0,.25)}
+    .badge__text{display:flex;flex-direction:column}
+    .badge__title{font-weight:800}
+    .badge__sub{font-size:.92rem;color:var(--muted2)}
+
+    /* ===== PERSONAS / FIT / HEBEL / VALUE (aus alter Vollversion) ========= */
+    .personas-area{padding-top:clamp(3rem,6vw,6rem);padding-bottom:clamp(3rem,6vw,6rem)}
+    .personas-grid{display:grid;gap:1.8rem;grid-template-columns:repeat(4,1fr)}
+    @media (max-width:980px){.personas-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.personas-grid{grid-template-columns:1fr}}
+    .persona-card{border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:1.9rem 1.7rem;background:linear-gradient(180deg,#0F1730,#0B1220);display:flex;flex-direction:column;gap:1rem;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;box-shadow:0 14px 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)}
+    .persona-card:hover{transform:translateY(-3px);border-color:rgba(233,221,170,.45);background:linear-gradient(180deg,#14203A,#0C1528)}
+    .persona-icon img{width:45px;height:45px;object-fit:contain;filter:brightness(1.18);opacity:.94}
+    .fit-area{padding:clamp(3rem,6vw,6rem) 0}
+    .fit-card{border-radius:22px;background:radial-gradient(80% 110% at 10% -20%,rgba(233,221,170,.12),transparent 60%),linear-gradient(180deg,#0F1730,#0B1220);border:1px solid rgba(255,255,255,.14);padding:2.4rem 2rem;box-shadow:0 18px 56px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06)}
+    .fit-list{list-style:none;padding-left:0;max-width:760px;margin:0 auto 1.2rem}
+    .fit-list li{position:relative;padding-left:1.6rem;margin-bottom:.9rem;line-height:1.6;color:var(--muted)}
+    .fit-list li::before{content:"✔";position:absolute;left:0;top:.1rem;font-weight:800;color:var(--gold2);opacity:.9}
+    .fit-proof{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-bottom:2.2rem}
+    .hebel-area{padding:clamp(3rem,6vw,6rem) 0;background:var(--bg2)}
+    .hebel-grid{display:grid;gap:1.8rem}
+    @media (min-width:820px){.hebel-grid{grid-template-columns:repeat(3,1fr)}}
+    .hebel-card{border-radius:22px;padding:2rem 1.6rem;background:radial-gradient(70% 110% at 20% -10%,rgba(233,221,170,.12),transparent 60%),linear-gradient(180deg,#0F1730,#0B1220);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05);min-height:280px;transition:transform .2s ease,box-shadow .25s ease}
+    .hebel-card:hover{transform:translateY(-4px);box-shadow:0 26px 56px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+    .value-area{padding:clamp(3rem,6vw,6rem) 0}
+    .value-grid{display:grid;gap:1.8rem}
+    @media (min-width:820px){.value-grid{grid-template-columns:repeat(4,1fr)}}
+    .value-card{border-radius:20px;padding:2rem 1.6rem;background:radial-gradient(70% 90% at 20% -10%,rgba(233,221,170,.10),transparent 55%),linear-gradient(180deg,#0F1730,#0B1220);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .2s ease,box-shadow .25s ease;height:100%}
+
+    /* ===== CASES + MODAL =================================================== */
+    .cases-area{background:linear-gradient(180deg,var(--bg),var(--bg2));padding:clamp(3rem,6vw,6rem) 0}
+    .cases-grid{display:grid;gap:1.8rem;grid-template-columns:1fr}
+    @media (min-width:860px){.cases-grid{grid-template-columns:repeat(3,1fr)}}
+    .case-card{display:flex;gap:1.2rem;align-items:center;background:linear-gradient(180deg,#0F1730,#0B1220);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:1.6rem 1.4rem;box-shadow:0 18px 44px rgba(0,0,0,.32);cursor:pointer;transition:transform .18s ease,box-shadow .28s ease}
+    .case-card:hover{transform:translateY(-3px);box-shadow:0 26px 64px rgba(0,0,0,.42)}
+    .case-icon{font-size:1.9rem}
+    .case-result{font-size:1.05rem;margin-top:.35rem;color:var(--gold)}
+    .modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;padding:clamp(12px,2vw,24px);z-index:999}
+    .modal__dialog{outline:0;background:linear-gradient(180deg,#ffffff12,#ffffff08);border:1px solid #ffffff26;border-radius:22px;box-shadow:0 48px 130px rgba(0,0,0,.55);width:min(820px,96%);max-height:86vh;overflow:auto}
+    .modal__head{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.3rem;border-bottom:1px solid #ffffff22}
+    .modal__body{padding:1.4rem 1.3rem 2.3rem}
+    .value-bar{margin:1.2rem 0 1.6rem}
+    .value-bar-label{font-size:1rem;margin-bottom:.45rem}
+    .value-bar-track{height:16px;border-radius:12px;background:#ffffff22;overflow:hidden}
+    .value-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0;transition:width .45s ease-out}
+
+    /* ===== FUNNEL ========================================================== */
+    .funnel-area{background:linear-gradient(180deg,#10172B,#0B1220);padding:clamp(3rem,6vw,6rem) 0}
+    .funnel-card{background:linear-gradient(180deg,#0F1529,#0B1220);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:2rem 1.6rem;box-shadow:0 28px 78px rgba(0,0,0,.38);max-width:760px;margin:0 auto}
+    .step-label{font-weight:800;color:#F1F4FA;margin-bottom:.8rem;font-size:clamp(1.05rem,1.1vw + .3rem,1.4rem)}
+    #f-form fieldset{padding:0;margin-top:1.1rem;border:0;opacity:1;transform:translateY(0);transition:opacity .25s ease,transform .25s ease}
+    #f-form fieldset.hidden{opacity:0;transform:translateY(8px)}
+    #f-form label{display:flex;align-items:center;gap:.75rem;padding:1rem 1.1rem;margin:.45rem .6rem .45rem 0;border-radius:16px;background:linear-gradient(180deg,#10192F,#0D1527);border:1px solid #ffffff2b;cursor:pointer;transition:background .22s ease,border-color .22s ease,box-shadow .22s ease}
+    #f-form label:hover{border-color:#ffffff44;background:linear-gradient(180deg,#13213C,#0F1A32)}
+    #f-form label:has(input:checked){border-color:var(--gold3);box-shadow:0 0 0 2px rgba(199,180,106,.25) inset;background:linear-gradient(180deg,#14223F,#0F1C36)}
+    .funnel-progress{height:10px;border-radius:999px;background:#ffffff22;overflow:hidden;margin-bottom:1.1rem}
+    .funnel-progress__fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .25s ease-out}
+    .funnel-result{margin-top:1.2rem;padding:1.2rem;border-left:5px solid var(--gold3);background:linear-gradient(180deg,#10182D,#0C1223);border-radius:18px;font-size:1.12rem;font-weight:800;color:#F6F8FC;display:none}
+    .funnel-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.4rem}
+    .funnel-ctas .btn{min-width:220px}
+    .trust-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+
+    /* ===== TERMIN ========================================================== */
+    .termin-area{background:linear-gradient(180deg,#0B1220,#08101C);padding:clamp(3rem,6vw,6rem) 0}
+    .termin-card{background:linear-gradient(180deg,#0F1730,#0B1220);border:1px solid #ffffff14;border-left:6px solid var(--gold3);padding:2rem 1.6rem;border-radius:24px;box-shadow:0 28px 74px rgba(0,0,0,.34);max-width:780px;margin:0 auto}
+    .termin-grid{display:grid;grid-template-columns:1fr;gap:1.1rem}
+    @media (min-width:720px){.termin-grid{grid-template-columns:1fr 1fr 1fr}}
+    .termin-item{display:flex;align-items:center;gap:.9rem;padding:1.2rem 1.3rem;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,#0E1529,#0B1220);transition:border-color .22s ease,transform .14s ease,box-shadow .26s ease;color:var(--text);text-decoration:none}
+    .termin-item:hover{border-color:rgba(255,255,255,.34);transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.28)}
+    .termin-item .ti-right{min-width:0;display:flex;flex-direction:column}
+    .termin-item .ti-right strong{white-space:normal;overflow-wrap:anywhere}
+    .termin-item .ti-right .ti-sub{white-space:normal;overflow-wrap:anywhere}
+    .wa{background:linear-gradient(180deg,#25D366,#128C7E);border-color:#0A5F53;color:#fff}
+    .ti-icon{width:32px;height:32px;flex:0 0 32px}
+
+    /* ===== FOOTER ========================================================== */
+    .footer{background:linear-gradient(180deg,#0B1220,#080C15);padding:clamp(2.4rem,5vw,5.2rem) 0;border-top:1px solid #ffffff12}
+    .footer-wrap{display:grid;grid-template-columns:1fr;gap:2rem}
+    @media (min-width:820px){.footer-wrap{grid-template-columns:1.4fr 1fr 1fr}}
+    .footer-head{color:#EADFAF;font-size:1.1rem;font-weight:800;margin-bottom:.6rem}
+    .footer-links{list-style:none;padding:0;margin:0}
+    .footer-links li{margin-bottom:.44rem}
+    .footer-links a{color:var(--muted);font-weight:600;letter-spacing:.01em}
+    .footer-links a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+    .footer-copy{text-align:center;margin-top:2rem;opacity:.8}
+
+    /* ===== LOAD-IN ANIMATION PACK ========================================= */
+    .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+    .reveal.in{opacity:1;transform:none}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(54,211,153,.14)}50%{box-shadow:0 0 0 7px rgba(54,211,153,.25)}}
+
+    /* ===== FLOATING CTA (mobil) =========================================== */
+    .rsz-float-cta{position:fixed;left:0;right:0;bottom:12px;z-index:1000;display:flex;gap:.6rem;justify-content:center;pointer-events:none}
+    .rsz-float-cta .btn{min-width:200px;pointer-events:auto}
+    @media (min-width:860px){.rsz-float-cta{display:none}}
+
+    /* ===== Harder Mobile Safety-Nets ====================================== */
+    .container{max-width:min(var(--w-container),96vw)}
+    html,body{overflow-x:hidden}
+
+    @media (prefers-reduced-motion:reduce){
+      *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="rsz-nav" role="navigation" aria-label="Hauptnavigation">
+    <div class="container rsz-nav__wrap">
+      <a href="#hero" class="rsz-logo" data-scroll>RSZ</a>
+      <nav class="rsz-menu" aria-label="Navigation">
+        <a href="#funnel" data-scroll>Check</a>
+        <a href="#cases" data-scroll>Beispiele</a>
+        <a href="#termin" data-scroll>Termin</a>
+        <a href="#legal" data-scroll>Rechtliches</a>
+      </nav>
+      <a href="#funnel" class="btn btn-primary rsz-nav__cta" data-scroll>✨ Jetzt starten</a>
+      <button class="rsz-burger" aria-expanded="false" aria-controls="rsz-drawer" aria-label="Menü öffnen" type="button"><span></span><span></span><span></span></button>
+    </div>
+    <nav id="rsz-drawer" class="rsz-drawer" aria-label="Mobiles Menü">
+      <a href="#funnel" data-scroll>Check</a>
+      <a href="#cases" data-scroll>Beispiele</a>
+      <a href="#termin" data-scroll>Termin</a>
+      <a href="#legal" data-scroll>Rechtliches</a>
+    </nav>
+  </header>
+
+  <!-- Proof strip -->
+  <div class="rsz-proofbar" role="note" aria-label="Transparenz und Vertrauen">
+    <div class="container rsz-proofbar__in">
+      <span>🔒 DVAG-Rahmen</span><span class="rsz-sep">·</span>
+      <span>⭐ 240+ Empfehlungen</span><span class="rsz-sep">·</span>
+      <span>⏱ Klarheits-Check in 120s</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="h1">
+            Dein stärkster Finanz-Hebel –<br>
+            sichtbar in <span class="rotator" aria-live="polite">
+              <span class="rotator__item is-active">120&nbsp;Sekunden</span>
+              <span class="rotator__item">+147&nbsp;€ Nettoeffekt*</span>
+              <span class="rotator__item">3.200&nbsp;€ Steuerersparnis*</span>
+            </span>
+          </h1>
+          <p class="hero-sub">100&nbsp;% anonym · ohne Verkauf · sofort verständlich</p>
+          <ul class="hero-benefits">
+            <li>Größter Netto- oder Strukturhebel sofort sichtbar</li>
+            <li>Klare Reihenfolge statt Chaos</li>
+            <li>1–2 Quickwins schon heute möglich</li>
+            <li>Ergebnis ohne Daten, ohne Verkauf, ohne Druck</li>
+          </ul>
+          <div class="hero-ctas">
+            <a href="#funnel" class="btn btn-primary" data-scroll>💡 Klarheits-Check starten</a>
+            <button class="btn btn-outline" data-gate="wa" data-href="https://wa.me/4917660408380?text=Kurzfrage" type="button">💬 WhatsApp: Kurz fragen</button>
+          </div>
+          <div class="hero-micro">
+            <a href="#cases" class="micro-link" data-scroll>👀 Beispielergebnis ansehen</a>
+          </div>
+          <div class="hero-trust" style="margin-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap">
+            <span class="pill">⭐ 240+ echte Empfehlungen</span>
+            <span class="pill">🔒 Im DVAG-Rahmen</span>
+            <span class="pill">📍 Region Stuttgart</span>
+          </div>
+        </div>
+
+        <!-- Mockups (statt Foto) -->
+        <div class="mockcol">
+          <div class="mock reveal">
+            <div class="mock__row"><span class="dot pulse" aria-hidden="true"></span>
+              <div><div class="mock__title">Dein größter Finanz-Hebel wurde berechnet ✓</div><div class="mock__sub">Ergebnis bereit – jetzt anzeigen</div></div>
+            </div>
+          </div>
+          <div class="mock reveal" style="opacity:.98">
+            <div class="mock__row"><span class="dot warning" aria-hidden="true"></span>
+              <div><div class="mock__title">+147 € Nettoeffekt möglich*</div><div class="mock__sub">basierend auf Standard-Mechaniken</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BADGES -->
+    <section id="badges" class="badges" aria-labelledby="badges-title">
+      <div class="container">
+        <h2 id="badges-title" class="h2 badges-head">Vertrauen durch geprüfte Qualität.</h2>
+        <p class="badges-sub small">Ein Rahmen, der schützt – Belege, die überzeugen.</p>
+        <div class="badge-grid">
+          <div class="badge reveal"><div class="badge__icon"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.1L12 17.8 6.5 20l1-6.1L3 9.6l6.2-.9L12 3z" fill="currentColor"/></svg></div><div class="badge__text"><div class="badge__title">240+ Empfehlungen</div><div class="badge__sub">ehrlich & verifiziert</div></div></div>
+          <div class="badge reveal"><div class="badge__icon"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l8 4v5c0 5-3.6 8.1-8 9-4.4-.9-8-4-8-9V7l8-4z" fill="currentColor"/></svg></div><div class="badge__text"><div class="badge__title">DVAG-Rahmen</div><div class="badge__sub">geprüft · sicher · seriös</div></div></div>
+          <div class="badge reveal"><div class="badge__icon"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12l5 5 9-9" stroke="#0B1020" stroke-width="2" fill="none"/></svg></div><div class="badge__text"><div class="badge__title">Service-Exzellenz</div><div class="badge__sub">Kundenchampions-Niveau</div></div></div>
+          <div class="badge reveal"><div class="badge__icon"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 3h12v18l-6-2-6 2V3z" fill="currentColor"/></svg></div><div class="badge__text"><div class="badge__title">IHK §34d</div><div class="badge__sub">Sachkunde zertifiziert</div></div></div>
+          <div class="badge reveal"><div class="badge__icon"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M12 7v6l4 2" stroke="#0B1020" stroke-width="2" fill="none"/></svg></div><div class="badge__text"><div class="badge__title">Check in 120s</div><div class="badge__sub">schnell · stressfrei</div></div></div>
+          <div class="badge reveal"><div class="badge__icon"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3a7 7 0 0 1 7 7c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 7-7z" fill="currentColor"/></svg></div><div class="badge__text"><div class="badge__title">Region Stuttgart</div><div class="badge__sub">nah & erreichbar</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAS -->
+    <section id="personas" class="section personas-area" aria-labelledby="personas-title">
+      <div class="container">
+        <h2 id="personas-title" class="h2" style="text-align:center;margin-bottom:.5rem">Für wen ist das besonders wertvoll?</h2>
+        <p class="muted small" style="text-align:center;margin-bottom:1.6rem">Vier Zielgruppen – ein System, das immer funktioniert.</p>
+        <div class="personas-grid">
+          <button class="persona-card reveal" data-prefill="ziel=netto&haushalt=single" type="button">
+            <div class="persona-icon"><img src="https://static.wixstatic.com/media/4e46cf_ic_young.svg" alt="" width="45" height="45"></div>
+            <h3 class="h3">Junge Arbeitnehmer</h3>
+            <p class="muted small">Mehr Netto, schlauer Start ins Vermögen, bAV & Zuschüsse sinnvoll nutzen.</p>
+          </button>
+          <button class="persona-card reveal" data-prefill="ziel=struktur&haushalt=familie" type="button">
+            <div class="persona-icon"><img src="https://static.wixstatic.com/media/4e46cf_ic_family.svg" alt="" width="45" height="45"></div>
+            <h3 class="h3">Familien</h3>
+            <p class="muted small">Struktur, echte Sicherheit, Kindervorsorge & Förderlogik ohne Chaos.</p>
+          </button>
+          <button class="persona-card reveal" data-prefill="ziel=netto&haushalt=single" type="button">
+            <div class="persona-icon"><img src="https://static.wixstatic.com/media/4e46cf_ic_tools.svg" alt="" width="45" height="45"></div>
+            <h3 class="h3">Handwerk</h3>
+            <p class="muted small">Mehr Kaufkraft, Netto-Effekte, Sicherheit im Alltag, klare Routinen.</p>
+          </button>
+          <button class="persona-card reveal" data-prefill="ziel=ruhe&haushalt=paar" type="button">
+            <div class="persona-icon"><img src="https://static.wixstatic.com/media/4e46cf_ic_work.svg" alt="" width="45" height="45"></div>
+            <h3 class="h3">Angestellte 30–50</h3>
+            <p class="muted small">Steuerlogik, Vermögensplan, Zukunftssicherheit – ohne Überforderung.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIT -->
+    <section id="fit" class="fit-area" aria-labelledby="fit-title">
+      <div class="container">
+        <div class="fit-card reveal">
+          <h2 id="fit-title" class="h2" style="text-align:center;margin-bottom:.6rem">Du bist hier richtig, wenn …</h2>
+          <ul class="fit-list">
+            <li><strong>du endlich Klarheit willst</strong> – statt ständig widersprüchliche Tipps zu hören.</li>
+            <li><strong>du Netto, Struktur oder Sicherheit verbessern willst,</strong> aber nicht weißt, was zuerst wirkt.</li>
+            <li><strong>du keine Produktverkäufe willst,</strong> sondern ehrliche, klare Schritte.</li>
+            <li><strong>du Quickwins willst,</strong> die sofort im Alltag spürbar sind.</li>
+            <li><strong>du eine klare Reihenfolge brauchst,</strong> damit aus Chaos ein System wird.</li>
+          </ul>
+          <div class="fit-proof">
+            <span class="pill">⭐ 240+ echte Empfehlungen</span>
+            <span class="pill">🔒 DVAG-Rahmen, 0 % Verkaufsdruck</span>
+            <span class="pill">⚡ Ergebnisse in 120 Sekunden</span>
+          </div>
+          <div style="text-align:center"><a class="btn btn-primary" href="#funnel" data-scroll>💡 Klarheits-Check starten</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HEBEL -->
+    <section id="hebel" class="hebel-area" aria-labelledby="hebel-title">
+      <div class="container">
+        <h2 id="hebel-title" class="h2" style="text-align:center;margin-bottom:1.2rem">Problem · Kosten · Lösung</h2>
+        <div class="hebel-grid">
+          <article class="hebel-card reveal">
+            <h3 class="h3">Die echten Probleme</h3>
+            <ul class="muted small" style="padding-left:1.2rem">
+              <li>Zu wenig Netto – trotz guter Arbeit</li>
+              <li>Förderungen bleiben ungenutzt</li>
+              <li>Vertragschaos – nichts greift ineinander</li>
+              <li>Hohe Fixkosten rauben Kaufkraft</li>
+            </ul>
+          </article>
+          <article class="hebel-card reveal">
+            <h3 class="h3">Die versteckten Kosten</h3>
+            <ul class="muted small" style="padding-left:1.2rem">
+              <li><strong>80–300&nbsp;€</strong> mtl. Kaufkraftverlust</li>
+              <li><strong>1.200–3.600&nbsp;€</strong> jährlich durch fehlende Struktur</li>
+              <li><strong>Steuervorteile</strong> bleiben liegen</li>
+              <li><strong>Zeit & Nerven</strong> im Papierchaos</li>
+            </ul>
+          </article>
+          <article class="hebel-card reveal">
+            <h3 class="h3">Die Lösung</h3>
+            <p class="muted small">Kein Produkt — ein System:<br><strong>Klarheits-Check → Reihenfolge → Quickwins → Umsetzung.</strong></p>
+          </article>
+        </div>
+        <p class="muted small" style="text-align:center;opacity:.8;margin-top:1rem">Zahlen basieren auf Standardmechaniken (bAV, Zulagen, Steuerlogik). Individuelle Prüfung nötig.</p>
+      </div>
+    </section>
+
+    <!-- VALUE -->
+    <section id="value" class="value-area" aria-labelledby="value-title">
+      <div class="container">
+        <h2 id="value-title" class="h2" style="text-align:center;margin-bottom:.4rem">Was du in nur 120&nbsp;Sekunden bekommst</h2>
+        <p class="muted" style="text-align:center;max-width:620px;margin:0 auto 1.6rem">Kein Produkt. Kein Verkauf. Nur Klarheit – sofort verständlich und 100&nbsp;% anonym.</p>
+        <div class="value-grid">
+          <article class="value-card reveal"><h3 class="h3">Dein größter Hebel</h3><p class="muted small">Was JETZT den stärksten Unterschied macht.</p></article>
+          <article class="value-card reveal"><h3 class="h3">Klare Reihenfolge</h3><p class="muted small">Einfache Schritt-für-Schritt-Logik.</p></article>
+          <article class="value-card reveal"><h3 class="h3">Messbare Quickwins</h3><p class="muted small">Netto, Förderungen, Fixkosten.</p></article>
+          <article class="value-card reveal"><h3 class="h3">Nächster Schritt</h3><p class="muted small">Was heute, was morgen, was lassen.</p></article>
+        </div>
+        <div style="text-align:center;margin-top:1.6rem"><a href="#funnel" data-scroll class="btn btn-primary">💡 Klarheits-Check starten</a></div>
+      </div>
+    </section>
+
+    <!-- CASES -->
+    <section id="cases" class="cases-area" aria-labelledby="cases-title">
+      <div class="container">
+        <h2 id="cases-title" class="h2" style="text-align:center;margin-bottom:.8rem">Beispiele aus der Praxis (vereinfacht)</h2>
+        <p class="small muted" style="text-align:center;margin-bottom:.8rem">Echte Fälle aus der Region. Namen geändert.</p>
+        <p class="small muted" style="text-align:center;margin-bottom:1.2rem">„Schnell, verständlich, kein Verkaufsdruck.“ · „Endlich Reihenfolge statt Chaos.“ · „Direkte Netto-Effekte.“</p>
+
+        <div class="cases-grid">
+          <button class="case-card reveal" data-case="anna" type="button"><div class="case-icon">📌</div><div><strong>Anna (31)</strong><div class="muted small">Angestellte, Single</div><div class="case-result"><strong>+2.700€ / Jahr</strong> durch Struktur & Zuschüsse</div></div></button>
+          <button class="case-card reveal" data-case="markus" type="button"><div class="case-icon">📌</div><div><strong>Markus (34)</strong><div class="muted small">Handwerk</div><div class="case-result"><strong>+147€ / Monat</strong> durch Netto-Hebel</div></div></button>
+          <button class="case-card reveal" data-case="sarah" type="button"><div class="case-icon">📌</div><div><strong>Sarah (29)</strong><div class="muted small">Familie, 1 Kind</div><div class="case-result"><strong>−3.200€ Steuerlast</strong> durch Reihenfolge</div></div></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__dialog" tabindex="-1">
+        <div class="modal__head">
+          <h3 id="modal-title" class="h3 modal-title"></h3>
+          <button class="btn btn-outline" type="button" data-close aria-label="Modal schließen">Schließen</button>
+        </div>
+        <div class="modal__body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- FUNNEL -->
+    <section id="funnel" class="funnel-area" aria-labelledby="funnel-title">
+      <div class="container">
+        <div class="funnel-card reveal">
+          <h2 id="funnel-title" class="h2">Klarheits-Check (2 Minuten)</h2>
+          <p id="f-step-label" class="muted small" aria-live="polite">Frage 1 von 5</p>
+          <div class="funnel-progress"><div id="f-bar" class="funnel-progress__fill"></div></div>
+
+          <form id="f-form" novalidate>
+            <fieldset data-step="1">
+              <legend class="step-label">Was ist dir aktuell am wichtigsten?</legend>
+              <label><input type="radio" name="ziel" value="netto"> Mehr Netto</label>
+              <label><input type="radio" name="ziel" value="struktur"> Mehr Struktur</label>
+              <label><input type="radio" name="ziel" value="ruhe"> Ruhe & Sicherheit</label>
+            </fieldset>
+            <fieldset data-step="2" hidden>
+              <legend class="step-label">Wie sieht deine Lebenssituation aus?</legend>
+              <label><input type="radio" name="haushalt" value="single"> Single</label>
+              <label><input type="radio" name="haushalt" value="paar"> Paar</label>
+              <label><input type="radio" name="haushalt" value="familie"> Familie</label>
+            </fieldset>
+            <fieldset data-step="3" hidden>
+              <legend class="step-label">Wie fühlt sich deine Liquidität an?</legend>
+              <label><input type="radio" name="liq" value="eng"> Eng</label>
+              <label><input type="radio" name="liq" value="ok"> Okay</label>
+              <label><input type="radio" name="liq" value="komfort"> Komfort</label>
+            </fieldset>
+            <fieldset data-step="4" hidden>
+              <legend class="step-label">Wie regelmäßig beschäftigst du dich mit deinen Finanzen?</legend>
+              <label><input type="radio" name="kontrolle" value="monatlich"> Monatlich</label>
+              <label><input type="radio" name="kontrolle" value="quartal"> Quartal</label>
+              <label><input type="radio" name="kontrolle" value="selten"> Selten/Nie</label>
+            </fieldset>
+            <fieldset data-step="5" hidden>
+              <legend class="step-label">Wie möchtest du starten?</legend>
+              <label><input type="radio" name="start" value="check"> Klarheits-Check</label>
+              <label><input type="radio" name="start" value="termin"> 15-Min-Sprint</label>
+              <label><input type="radio" name="start" value="self"> Selbstcheck (PDF)</label>
+            </fieldset>
+          </form>
+
+          <div id="f-result" class="funnel-result" aria-live="assertive" hidden></div>
+
+          <div id="f-ctas" class="funnel-ctas" hidden>
+            <a class="btn btn-primary" href="#termin" data-scroll>📅 Termin</a>
+            <button class="btn btn-outline" data-gate="wa" data-href="https://wa.me/4917660408380?text=Klarheits-Sprint" type="button">WhatsApp</button>
+            <a class="btn btn-outline" href="#legal" data-scroll>📄 Klarheits-Profil (PDF)</a>
+          </div>
+
+          <div id="f-trust" class="trust-row small" hidden>
+            <span class="pill">⭐ 240+ echte Empfehlungen</span>
+            <span class="pill">🔒 DVAG-Rahmen</span>
+            <span class="pill">📍 Region Stuttgart</span>
+            <span class="pill">⚡ Ergebnis sofort</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMIN -->
+    <section id="termin" class="termin-area" aria-labelledby="termin-title">
+      <div class="container">
+        <div class="termin-card reveal">
+          <h2 id="termin-title" class="h2">Termin buchen</h2>
+          <p class="muted small" style="margin:.45rem 0 1.2rem">In 15 Minuten klären wir deinen stärksten Hebel – <strong>verständlich, seriös, ohne Verkauf</strong>.</p>
+
+          <div class="termin-grid">
+            <button class="termin-item wa" data-gate="wa" data-href="https://wa.me/4917660408380?text=Ich%20m%C3%B6chte%20einen%20Termin%20vereinbaren" type="button">
+              <div class="ti-left"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="" class="ti-icon" width="32" height="32"></div>
+              <div class="ti-right"><strong>WhatsApp</strong><span class="ti-sub muted small">Schnellster & einfachster Weg</span></div>
+            </button>
+
+            <a class="termin-item" href="mailto:heiko.haerter@dvag.de?subject=Termin&body=Hallo%20Heiko%2C%20ich%20h%C3%A4tte%20gerne%20einen%20kurzen%20Termin.">
+              <div class="ti-left"><svg class="ti-icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M4 6l8 6 8-6v12H4z" fill="none" stroke="#EADFAF" stroke-width="1.7"/></svg></div>
+              <div class="ti-right"><strong>E-Mail</strong><span class="ti-sub muted small">Für ausführlichere Anfragen</span></div>
+            </a>
+
+            <button class="termin-item" id="book-outlook" type="button">
+              <div class="ti-left"><svg class="ti-icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="#EADFAF" stroke-width="1.7"/><path d="M7 9h10M7 13h6" fill="none" stroke="#EADFAF" stroke-width="1.7"/></svg></div>
+              <div class="ti-right"><strong>Outlook</strong><span class="ti-sub muted small">Direkt in deinen Kalender</span></div>
+            </button>
+          </div>
+
+          <p class="muted small" style="text-align:center;margin:1rem 0 0">0 € · unverbindlich · ohne Verkauf · DVAG-Rahmen</p>
+          <label class="pill" style="display:inline-flex;gap:.6rem;align-items:center;margin-top:.9rem"><input id="consent-ext" type="checkbox">Ich stimme der Nutzung externer Dienste zu (WhatsApp/Outlook).</label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="legal" class="footer" role="contentinfo">
+    <div class="container footer-wrap">
+      <div>
+        <p class="muted small">Finanzklarheit · Struktur · Netto – für Menschen, die mehr wollen.</p>
+        <address class="muted small">
+          📞 <a href="tel:+4917660408380">0176 6040 8380</a><br>
+         ✉️ <a href="mailto:heiko.haerter@dvag.de">heiko.haerter@dvag.de</a><br>
+          📍 Region Stuttgart / Rutesheim
+        </address>
+      </div>
+      <div>
+        <h3 class="footer-head">Navigation</h3>
+        <ul class="footer-links">
+          <li><a href="#hero" data-scroll>Start</a></li>
+          <li><a href="#funnel" data-scroll>Check (2 Min.)</a></li>
+          <li><a href="#cases" data-scroll>Beispiele</a></li>
+          <li><a href="#termin" data-scroll>Termin buchen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-head">Rechtliches</h3>
+        <ul class="footer-links">
+          <li><a href="#legal">Transparenz</a></li>
+          <li><a href="#" rel="nofollow">Impressum</a></li>
+          <li><a href="#" rel="nofollow">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-copy muted small">© <span id="year"></span> Heiko Haerter – Ruhe · Struktur · Zukunft.</div>
+  </footer>
+
+  <!-- FLOATING CTA (mobil) -->
+  <div class="rsz-float-cta" role="region" aria-label="Schnell starten" hidden>
+    <a href="#funnel" class="btn btn-primary" data-scroll>💡 Klarheits-Check</a>
+    <button class="btn btn-outline" data-gate="wa" data-href="https://wa.me/4917660408380?text=Klarheits-Sprint" type="button">WhatsApp</button>
+  </div>
+
+  <!-- WA Bubble optional
+  <button class="rsz-wa-bubble" title="WhatsApp" aria-label="Per WhatsApp fragen" data-gate="wa" data-href="https://wa.me/4917660408380?text=Klarheits-Sprint" type="button" style="position:fixed;right:14px;bottom:84px;width:54px;height:54px;border-radius:50%;border:1px solid #ffffff2a;background:linear-gradient(180deg,#0E1529,#0B1220);color:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.34);cursor:pointer;z-index:1000">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 7 3l2-2-2.5.6A9 9 0 0 0 12 3Z" fill="currentColor" opacity=".15"/><path d="M16.3 13.7c-.2.6-1.1 1.1-1.7 1.3-.4.1-1 .1-1.6-.1a8.5 8.5 0 0 1-3.2-2.1 7.9 7.9 0 0 1-1.9-3c-.2-.8 0-1.5.3-1.9.2-.3.6-.7 1-.7h.7c.2 0 .4.5.5.8l.4 1c.1.3.1.5 0 .7l-.4.6c-.1.2 0 .4 0 .5.2.6.9 1.4 1.3 1.8.5.4 1.4 1.1 2 .9l.7-.4c.2-.1.4 0 .6 0l1.2.4c.2 0 .5.1.6.2.2.2.2.4.1.7Z" fill="currentColor"/></svg>
+  </button> -->
+
+  <script>
+    const qs=(s,r=document)=>r.querySelector(s);
+    const qsa=(s,r=document)=>[...r.querySelectorAll(s)];
+
+    /* Reveal Pack */
+    (function(){const els=qsa('.reveal');if(!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('in'));return}
+      const io=new IntersectionObserver((en,ob)=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ob.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});els.forEach(el=>io.observe(el))})();
+
+    /* Burger / Drawer + Scroll Spy */
+    (function(){const d=qs('#rsz-drawer'),b=qs('.rsz-burger');if(b&&d){b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));d.style.display=o?'none':'grid'})}
+      const links=[...qsa('.rsz-menu a')], ids=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.startsWith('#')), tgs=ids.map(id=>qs(id)).filter(Boolean);
+      if('IntersectionObserver'in window && tgs.length){const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('is-active', a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-40% 0px -50% 0px'});tgs.forEach(t=>io.observe(t))}})();
+
+    /* Hybrid smooth scroll (Header + Free-Wix/Codeshack Banner Offset) */
+    function scrollWithOffset(t){
+      const header=document.querySelector('.rsz-nav');
+      const banner=[...document.body.querySelectorAll('*')].filter(el=>{
+        const cs=getComputedStyle(el),r=el.getBoundingClientRect();
+        return cs.position==='fixed' && r.top<=0 && r.height>20 && r.width>160;
+      }).sort((a,b)=>b.getBoundingClientRect().height-a.getBoundingClientRect().height)[0];
+      const offset=(header?.getBoundingClientRect().height||0)+(banner?.getBoundingClientRect().height||0)+10;
+      const y=t.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({top:y,behavior:'smooth'});
+    }
+    qsa('[data-scroll]').forEach(a=>{a.addEventListener('click',e=>{
+      const href=a.getAttribute('href')||''; if(!href.startsWith('#')) return;
+      e.preventDefault(); const t=qs(href); if(t) scrollWithOffset(t);
+    })});
+
+    /* Bottom banner padding (Codeshack/Wix footer ads) */
+    (function(){function u(){const fb=[...document.body.querySelectorAll('*')].filter(el=>{
+        const cs=getComputedStyle(el),r=el.getBoundingClientRect();
+        return cs.position==='fixed' && (r.bottom>=innerHeight-2) && r.height>20 && r.width>160;
+      }).sort((a,b)=>b.getBoundingClientRect().height-a.getBoundingClientRect().height)[0];
+      const h=fb?fb.getBoundingClientRect().height:0;
+      document.body.style.paddingBottom=`calc(${h}px + env(safe-area-inset-bottom))`;
+    }u();addEventListener('resize',u);setTimeout(u,350)})();
+
+    /* Floating CTA */
+    (function(){const bar=qs('.rsz-float-cta'),hero=qs('#hero');if(!bar||!hero||!('IntersectionObserver'in window))return;
+      new IntersectionObserver((e)=>e.forEach(x=>bar.hidden=x.isIntersecting),{threshold:.2}).observe(hero);
+      let fired=false;addEventListener('scroll',()=>{const p=scrollY/(document.body.scrollHeight-innerHeight);if(!fired&&p>0.30){bar.hidden=false;fired=true}}, {passive:true});
+    })();
+
+    /* Rotator (3 Werte) */
+    (function(){const items=qsa('.rotator__item');if(!items.length)return;let i=0;setInterval(()=>{items[i].classList.remove('is-active');i=(i+1)%items.length;items[i].classList.add('is-active')},3000)})();
+
+    /* Cases Modal */
+    (function(){const modal=qs('#modal'),dialog=qs('.modal__dialog',modal),title=qs('#modal-title'),body=qs('#modal-body');let lastFocus=null;
+      const bar=(l,v,p)=>`<div class="value-bar"><div class="value-bar-label">${l} · <strong>${v}€</strong></div><div class="value-bar-track"><div class="value-bar-fill" data-w="${p}"></div></div></div>`;
+      const foot=`<p class="small muted">Erster Schritt: Klarheits-Check → 15-Min-Termin · Zeit bis Effekt: meist 1–2 Wochen.</p>`;
+      const open=(name,html)=>{lastFocus=document.activeElement;title.textContent=name;body.innerHTML=html;modal.style.display='flex';modal.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';dialog.focus();setTimeout(()=>qsa('.value-bar-fill',body).forEach(b=>b.style.width=(b.dataset.w||'0')+'%'),80)};
+      const close=()=>{modal.style.display='none';modal.setAttribute('aria-hidden','true');body.innerHTML='';document.documentElement.style.overflow='';if(lastFocus)lastFocus.focus()};
+      modal.addEventListener('click',e=>{if(e.target===modal||e.target.hasAttribute('data-close')) close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.style.display==='flex') close()});
+      const cases={anna:()=>open("Anna – +2.700 €/Jahr",bar("Zulagen",1000,38)+bar("Steuern",900,32)+bar("Fixkosten-Effekt",800,28)+foot),
+                   markus:()=>open("Markus – +147 €/Monat",bar("KV-Optimierung",90,55)+bar("bAV-Effekt",57,38)+foot),
+                   sarah:()=>open("Sarah – −3.200 € Steuerlast",bar("Schicht-1 Vorteil",1800,64)+bar("Freibeträge",1400,52)+foot)};
+      qsa('[data-case]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.case;if(cases[k])cases[k]()}));
+    })();
+
+    /* Personas → Prefill + Scroll in den Funnel */
+    (function(){const set=(n,v)=>{const el=[...document.querySelectorAll(`[name="${n}"]`)].find(i=>i.value===v);if(el){el.checked=true;el.dispatchEvent(new Event('change',{bubbles:true}))}}
+      qsa('[data-prefill]').forEach(btn=>btn.addEventListener('click',()=>{btn.dataset.prefill.split('&').forEach(p=>{const[k,v]=p.split('=');set(k,v)});qs('[href="#funnel"]')?.click()}));
+    })();
+
+    /* Funnel */
+    (function(){const f=qs('#f-form');if(!f)return;const s=qsa('fieldset',f),bar=qs('#f-bar'),lab=qs('#f-step-label'),res=qs('#f-result'),ct=qs('#f-ctas'),tr=qs('#f-trust');let i=0;
+      const up=()=>{bar.style.width=((i)/s.length)*100+'%';lab.textContent=`Frage ${i+1} von ${s.length}`};
+      const show=n=>{s[i].hidden=true;s[i].classList.add('hidden');i=n;s[i].hidden=false;requestAnimationFrame(()=>s[i].classList.remove('hidden'));up()};
+      s.forEach((fs,idx)=>fs.addEventListener('change',()=>{if(idx<s.length-1){setTimeout(()=>show(idx+1),180)}else{finish()}}));
+      function finish(){s.forEach(x=>x.hidden=true);bar.style.width='100%';
+        const ziel=f.querySelector('input[name=ziel]:checked')?.value, hh=f.querySelector('input[name=haushalt]:checked')?.value, liq=f.querySelector('input[name=liq]:checked')?.value;
+        const txt=ziel==='netto'?'Mehr Netto':ziel==='struktur'?'Mehr Struktur':'Ruhe & Sicherheit';
+        const map={netto:{single:"Quickwin: Fixkosten & Freibeträge prüfen (heute), bAV passend zur Steuerklasse (nächster Schritt).",paar:"Quickwin: Steuerklasse/Kind-Freibeträge + Arbeitgeber-Zuschüsse nutzen.",familie:"Quickwin: Reihenfolge ‚Schicht-1 → Zuschüsse → Fixkosten‘; spürbar mehr Netto."},
+                   struktur:{single:"Quickwin: Verträge bündeln, Lücken/Überlappung raus, 1-Ordner-System.",paar:"Quickwin: gemeinsame Liquiditäts-Routine (30 min/Monat) + Notfallmappe light.",familie:"Quickwin: Kindervorsorge & Haftpflicht sauber integrieren, Chaos raus."},
+                   ruhe:{single:"Quickwin: Basis-Sicherheiten + 3-Monats-Puffer, dann Vermögensplan.",paar:"Quickwin: Absicherung beider Einkommen + Puffer; erst dann Sparziele.",familie:"Quickwin: Eltern-Schutz + Freibeträge; danach Zukunftsplan in 3 Stufen."}};
+        const add=map[ziel]?.[hh]||""; const nuance=liq==='eng'?" (Start mit spürbaren Alltags-Effekten)":liq==='komfort'?" (Fokus: Effizienz & Steuerlogik)":"";
+        res.textContent=`🎯 Dein stärkster Hebel: ${txt}${nuance}. ${add}`; res.hidden=false; res.style.display='block'; ct.hidden=false; tr.hidden=false;
+      } up();
+    })();
+
+    /* Consent + UTM passthrough (WA/Outlook) */
+    (function(){const c=qs('#consent-ext'),needs=()=>c&&!c.checked,pass=u=>{try{const U=new URL(u),S=new URL(location.href);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid'].forEach(k=>{if(S.searchParams.has(k))U.searchParams.set(k,S.searchParams.get(k))});return U.toString()}catch{return u}};
+      qsa('[data-gate="wa"]').forEach(el=>el.addEventListener('click',e=>{const href=el.dataset.href||el.getAttribute('href');if(needs()){e.preventDefault();alert('Bitte bestätige die Nutzung externer Dienste.');return}if(href)open(pass(href),'_blank','noopener')}));
+      const o=qs('#book-outlook');if(o){o.addEventListener('click',()=>{if(needs()){alert('Bitte bestätige die Nutzung externer Dienste.');return}open('https://outlook.live.com/calendar/0/view/month','_blank','noopener')})}
+    })();
+
+    /* Year */
+    (function(){const y=qs('#year');if(y)y.textContent=new Date().getFullYear()})();
+  </script>
+</body>
+</html>
